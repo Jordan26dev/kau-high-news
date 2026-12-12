@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import PageTransition from "@/components/PageTransition";
+import SiteConnectivity from "@/components/SiteConnectivity";
 import { getHomepageSettings } from "@/lib/articleRepository";
 import { defaultHomepageSettings } from "@/types/newsroom";
 import "./globals.css";
@@ -18,22 +19,38 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Kau High News",
-  description: "A modern student newspaper for Kau High School.",
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL
-      || (process.env.VERCEL_PROJECT_PRODUCTION_URL
-        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-        : "https://kau-high-news.vercel.app"),
-  ),
-  openGraph: {
-    type: "website",
-    siteName: "Kau High News",
-    title: "Kau High News",
-    description: "Student journalism for the Kau High School community.",
-  },
-};
+const metadataBase = new URL(
+  process.env.NEXT_PUBLIC_SITE_URL
+    || (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://kau-high-news.vercel.app"),
+);
+
+export async function generateMetadata(): Promise<Metadata> {
+  let siteFavicon = "/khpes-logo.png";
+  try {
+    const settings = await getHomepageSettings();
+    siteFavicon = settings.siteFavicon || siteFavicon;
+  } catch (error) {
+    console.error("Unable to load site favicon from Sanity.", error);
+  }
+
+  return {
+    title: "KHPES News",
+    description: "Student journalism from Kaʻū High and Pāhala Elementary.",
+    metadataBase,
+    openGraph: {
+      type: "website",
+      siteName: "KHPES News",
+      title: "KHPES News",
+      description: "Student journalism from Kaʻū High and Pāhala Elementary.",
+    },
+    icons: {
+      icon: siteFavicon,
+      apple: siteFavicon,
+    },
+  };
+}
 
 export default async function RootLayout({
   children,
@@ -58,6 +75,7 @@ export default async function RootLayout({
       <body className="min-h-full flex min-h-screen flex-col">
         <PageTransition logo={siteLogo} logoAlt={siteLogoAlt} />
         <Navbar logo={siteLogo} logoAlt={siteLogoAlt} />
+        <SiteConnectivity />
         {children}
         <Footer />
       </body>

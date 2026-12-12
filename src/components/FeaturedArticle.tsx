@@ -69,7 +69,7 @@ export default function FeaturedArticle({
               />
             ) : (
               <div className="flex h-full min-h-[250px] items-center justify-center px-6 text-center font-serif text-2xl font-bold text-[#7f1919]">
-                Kau High News
+                KHPES News
               </div>
             )}
           </div>

@@ -69,7 +69,7 @@ export const article = defineType({
       title: "Byline",
       type: "string",
       group: "story",
-      initialValue: "Kau High News",
+      initialValue: "KHPES News",
       description: "Used for guest writers who do not have a crew profile.",
       validation: (rule) => rule.required(),
     }),

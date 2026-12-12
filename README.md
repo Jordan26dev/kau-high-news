@@ -1,6 +1,6 @@
-# Kau High News
+# KHPES News
 
-Kau High News is a Next.js student newspaper website. Sanity manages public stories, newsroom profiles, homepage settings, and images. The public site keeps its current newspaper design.
+KHPES News is a Next.js student newspaper website. Sanity manages public stories, newsroom profiles, homepage settings, and images. The public site keeps its current newspaper design.
 
 ## Get started
 
@@ -27,3 +27,5 @@ npm run build
 Sanity's `Story` type contains the headline, URL, section, subtitle, summary, byline, publication date, photo with alt text/caption, tags, and story text. Sanity drafts are private; published documents appear on the public site.
 
 Sanity is the content source for public articles. Drafts remain private in Sanity until an editor publishes them.
+
+The site includes a custom not-found screen and an offline fallback. Offline navigation works after the browser has visited the site online and installed its service worker.

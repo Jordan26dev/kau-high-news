@@ -22,7 +22,7 @@ Players and fans packed the stadium to watch the Trojans earn an exciting victor
 
 This is where the full article will eventually go.
 `,
-    seoTitle: "Football Team Wins Season Opener | Kau High News",
+    seoTitle: "Football Team Wins Season Opener | KHPES News",
     seoDescription: "Kau High football starts the season with a strong home win, energizing the community and setting a high bar for the team.",
   },
 
@@ -45,7 +45,7 @@ Student Council announced this year's Spirit Week schedule.
 
 Events will take place throughout the week and conclude with a school pep rally.
 `,
-    seoTitle: "Student Council Plans Spirit Week | Kau High News",
+    seoTitle: "Student Council Plans Spirit Week | KHPES News",
     seoDescription: "Kau High Student Council outlines Spirit Week activities, including dress-up days and a community pep rally.",
   },
 
@@ -66,7 +66,7 @@ Events will take place throughout the week and conclude with a school pep rally.
     content: `
 The Robotics Club has earned a place at the state championship after another successful season.
 `,
-    seoTitle: "Robotics Team Qualifies for States | Kau High News",
+    seoTitle: "Robotics Team Qualifies for States | KHPES News",
     seoDescription: "Kau High Robotics Club advances to the state championship following a strong regional campaign.",
   },
 ];

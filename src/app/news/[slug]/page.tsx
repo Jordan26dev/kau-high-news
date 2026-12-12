@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   const { slug } = await params;
   try {
     const article = await getPublishedArticle(slug);
-    if (!article) return { title: "Story not found | Kau High News" };
+    if (!article) return { title: "Story not found | KHPES News" };
 
     const title = article.seoTitle || article.title;
     const description = (article.seoDescription || article.summary).slice(0, 200);
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
       alternates: { canonical: url },
       openGraph: {
         type: "article",
-        siteName: "Kau High News",
+        siteName: "KHPES News",
         title,
         description,
         url,
@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     };
   } catch (error) {
     console.error("Unable to load social metadata for story.", error);
-    return { title: "Kau High News" };
+    return { title: "KHPES News" };
   }
 }
 
@@ -80,7 +80,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     return (
       <main className="mx-auto max-w-5xl px-6 py-16">
         <div className="border-y-2 border-[#5b1212] bg-white p-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.25em] text-amber-800">Kau High News</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.25em] text-amber-800">KHPES News</p>
           <h1 className="mt-3 font-serif text-3xl font-bold text-[#3b0a0a]">Story not found</h1>
           <Link href="/" className="mt-5 inline-block font-semibold text-[#7f1919] underline underline-offset-4">Back to the front page</Link>
         </div>

@@ -20,7 +20,7 @@ export default function Navbar({ logo, logoAlt }: { logo?: string; logoAlt?: str
     <header className={`site-header border-b border-[#5b1212] bg-[#fffdf7] text-[#5b1212] ${isHome ? "site-header-home" : ""}`}>
       <div className="site-header-inner mx-auto flex w-full max-w-7xl flex-col px-4 sm:px-6">
         <div className="flex items-center justify-between border-b border-[#d9c7ae] py-2 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-[#7f1919]">
-          <span>Kau High School newsroom</span>
+          <span>KHPES Newsroom</span>
           <span className="hidden sm:inline">Student journalism • Hawaiʻi</span>
           <span>Today&apos;s paper</span>
         </div>
@@ -29,7 +29,7 @@ export default function Navbar({ logo, logoAlt }: { logo?: string; logoAlt?: str
           {logo ? (
             <Image
               src={logo}
-              alt={logoAlt || "Kau High News"}
+              alt={logoAlt || "KHPES News"}
               width={800}
               height={200}
               className="mx-auto max-h-36 w-auto max-w-full object-contain py-2"
@@ -37,7 +37,7 @@ export default function Navbar({ logo, logoAlt }: { logo?: string; logoAlt?: str
             />
           ) : (
             <span className="masthead-title masthead-gradient block font-serif font-black uppercase">
-              KAU HIGH NEWS
+              KHPES NEWS
             </span>
           )}
         </Link>

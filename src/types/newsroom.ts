@@ -1,6 +1,7 @@
 export type HomepageSettings = {
   siteLogo?: string;
   siteLogoAlt?: string;
+  siteFavicon?: string;
   showFeaturedStory: boolean;
   showTopStories: boolean;
   showSectionSpotlight: boolean;
@@ -72,6 +73,7 @@ export type StaffProfile = {
 export const defaultHomepageSettings: HomepageSettings = {
   siteLogo: undefined,
   siteLogoAlt: undefined,
+  siteFavicon: undefined,
   showFeaturedStory: true,
   showTopStories: true,
   showSectionSpotlight: true,
@@ -89,7 +91,7 @@ export const defaultHomepageSettings: HomepageSettings = {
   featuredAsideDescription: "Student voices, school events, and reporting from across the community.",
   topStoriesLabel: "Top stories",
   topStoriesTitle: "More from the newsroom",
-  topStoriesDescription: "Recent stories from the Kau High community.",
+  topStoriesDescription: "Recent stories from KHPES.",
   topStoriesCount: 3,
   sectionSpotlightLabel: "In the newsroom",
   sectionSpotlightTitle: "Browse by section",
@@ -99,19 +101,19 @@ export const defaultHomepageSettings: HomepageSettings = {
   clubsSectionDescription: "Clubs, activities, and student life",
   latestStoriesLabel: "From the newsroom",
   latestStoriesTitle: "Latest stories",
-  latestStoriesDescription: "New reporting from across Kau High.",
+  latestStoriesDescription: "New reporting from across KHPES.",
   aboutLabel: "About the paper",
   aboutTitle: "Reporting the stories that shape school life.",
-  aboutDescription: "Kau High News brings together student reporting, school updates, and club highlights in one clear, modern publication.",
+  aboutDescription: "KHPES News brings together student reporting, school updates, and club highlights in one clear, modern publication.",
   aboutSideLabel: "From the newsroom",
   aboutSideText: "News, sports, and stories from the Kau High School community.",
   editorNoteLabel: "Editor's note",
   editorNoteTitle: "Keeping the school community informed.",
-  editorNoteText: "Kau High News is built to share student stories, school updates, and events in a clear and welcoming format for readers of all ages.",
+  editorNoteText: "KHPES News is built to share student stories, school updates, and events in a clear and welcoming format for readers of all ages.",
   crewLabel: "Meet the news crew",
-  crewTitle: "The voices behind Kau High News",
+  crewTitle: "The voices behind KHPES News",
   crewDescription: "Meet the students and staff who bring our stories to life.",
   contactsTitle: "Contact the newsroom",
-  contactsDescription: "Send a news tip, ask a question, or reach the Kau High News team.",
+  contactsDescription: "Send a news tip, ask a question, or reach the KHPES News team.",
   contacts: [],
 };

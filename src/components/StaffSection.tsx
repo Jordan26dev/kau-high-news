@@ -19,7 +19,7 @@ export default function StaffSection() {
               Meet the staff
             </p>
             <h3 className="mt-2 font-serif text-3xl font-bold text-slate-900">
-              The voices behind Kau High News
+              The voices behind KHPES News
             </h3>
           </div>
           <p className="max-w-xl text-slate-600">

@@ -78,12 +78,12 @@ export default function PageTransition({ logo, logoAlt }: { logo?: string; logoA
   }
 
   return (
-    <div className={`page-transition page-transition-${phase}`} aria-live="polite" aria-label="Loading Kau High News">
+    <div className={`page-transition page-transition-${phase}`} aria-live="polite" aria-label="Loading KHPES News">
       <div className="page-transition-content">
-        <p className="page-transition-wordmark">KAU HIGH</p>
+        <p className="page-transition-wordmark">KHPES</p>
         <Image
-          src={logo || "/kau-logo.png"}
-          alt={logo ? logoAlt || "Kau High News" : "Kau High School seal"}
+          src={logo || "/khpes-logo.png"}
+          alt={logo ? logoAlt || "KHPES News" : "Kau High School seal"}
           width={220}
           height={220}
           className={`page-transition-seal ${logo ? "object-contain" : ""}`}

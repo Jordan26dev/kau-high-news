@@ -12,6 +12,8 @@ const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
 const publishedContentRevalidateSeconds = 10;
 const removedArticleSlug = "katy-is-watching-video";
+const previousPublicationName = "Kau High News";
+const publicationName = "KHPES News";
 
 const client = projectId
   ? createClient({
@@ -70,6 +72,7 @@ const homepageSettingsQuery = defineQuery(`
   *[_type == "homepageSettings"] | order(_updatedAt desc)[0] {
     "siteLogo": siteLogo.asset->url,
     "siteLogoAlt": siteLogo.alt,
+    "siteFavicon": siteFavicon.asset->url,
     showFeaturedStory,
     showTopStories,
     showSectionSpotlight,
@@ -152,8 +155,12 @@ const staffProfileBySlugQuery = defineQuery(`
   }
 `);
 
+function rebrandCopy(value: string) {
+  return value.replaceAll(previousPublicationName, publicationName);
+}
+
 function stringField(value: Record<string, unknown>, key: string, fallback: string) {
-  return typeof value[key] === "string" ? value[key] : fallback;
+  return typeof value[key] === "string" ? rebrandCopy(value[key]) : fallback;
 }
 
 function booleanField(value: Record<string, unknown>, key: string, fallback: boolean) {
@@ -181,12 +188,13 @@ function toNewsroomContacts(value: unknown) {
 
     return [{
       key: typeof contact._key === "string" ? contact._key : contact.name,
-      name: contact.name,
-      purpose: typeof contact.purpose === "string" ? contact.purpose : undefined,
+      name: rebrandCopy(contact.name),
+      purpose: typeof contact.purpose === "string" ? rebrandCopy(contact.purpose) : undefined,
       email,
       website,
-      websiteLabel:
-        typeof contact.websiteLabel === "string" ? contact.websiteLabel : undefined,
+      websiteLabel: typeof contact.websiteLabel === "string"
+        ? rebrandCopy(contact.websiteLabel)
+        : undefined,
     }];
   });
 }
@@ -196,7 +204,8 @@ function toHomepageSettings(value: Record<string, unknown> | null): HomepageSett
 
   return {
     siteLogo: typeof value.siteLogo === "string" ? value.siteLogo : undefined,
-    siteLogoAlt: typeof value.siteLogoAlt === "string" ? value.siteLogoAlt : undefined,
+    siteLogoAlt: typeof value.siteLogoAlt === "string" ? rebrandCopy(value.siteLogoAlt) : undefined,
+    siteFavicon: typeof value.siteFavicon === "string" ? value.siteFavicon : undefined,
     showFeaturedStory: booleanField(value, "showFeaturedStory", defaultHomepageSettings.showFeaturedStory),
     showTopStories: booleanField(value, "showTopStories", defaultHomepageSettings.showTopStories),
     showSectionSpotlight: booleanField(value, "showSectionSpotlight", defaultHomepageSettings.showSectionSpotlight),
@@ -298,7 +307,7 @@ function toArticle(value: Record<string, unknown>): Article {
     title: typeof value.title === "string" ? value.title : "Untitled story",
     subtitle: typeof value.subtitle === "string" ? value.subtitle : undefined,
     summary: typeof value.summary === "string" ? value.summary : "",
-    author: typeof value.author === "string" ? value.author : "Kau High News",
+    author: typeof value.author === "string" ? rebrandCopy(value.author) : publicationName,
     date,
     publishedAtISO: typeof value.publishedAtISO === "string" ? value.publishedAtISO : undefined,
     updatedDate: typeof value.updatedDate === "string" ? value.updatedDate : undefined,

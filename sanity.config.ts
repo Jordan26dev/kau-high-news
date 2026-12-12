@@ -8,7 +8,7 @@ import { schemaTypes } from "./src/sanity/schemaTypes";
 
 export default defineConfig({
   name: "kau-high-news",
-  title: "Kau High News",
+  title: "KHPES News",
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "abcdefgh",
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
   basePath: "/studio",

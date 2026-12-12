@@ -1,4 +1,4 @@
-# Kau High News editor guide
+# KHPES News editor guide
 
 This is the operating guide for the public website and its Sanity editor. The website is built with Next.js, but editors do not need to edit code. Sanity manages public stories, photos, staff profiles, the logo, and homepage text. Google Drive/Form/Sheets may be used separately for private submissions and review; they do not publish to the website.
 
@@ -7,7 +7,7 @@ This is the operating guide for the public website and its Sanity editor. The we
 - Open the website's `/studio` address and sign in with your own Sanity account.
 - Select **Stories** to create, edit, publish, unpublish, or remove stories.
 - Select **News crew** to maintain public profiles.
-- Select **Homepage & site settings** to edit the logo, homepage text/sections, featured story, crew group photo, and public contact details.
+- Select **Homepage & site settings** to edit the masthead logo and favicon, homepage text/sections, featured story, crew group photo, and public contact details.
 - Changes saved as drafts are not public. Publishing makes the change live; allow up to about 10 seconds for the website cache to refresh.
 - In the Studio's top bar, choose **View public site** to open the public site in a new tab.
 - To return to the website from Studio, switch back to the public-site tab or use its homepage link.
@@ -102,13 +102,14 @@ The existing layout and style are intentionally kept consistent. Editors can cha
 
 The top masthead label/navigation and the News, Sports, and Clubs navigation links are part of the site design; they are not editable in Sanity. Contact details are public when the contacts section is enabled.
 
-## Change the yearly logo
+## Change the yearly logo and favicon
 
 1. Open **Homepage & site settings** in the Studio.
-2. Open **Masthead & logo** and upload the current school-year logo to **Site logo**.
-3. Add a short logo description for accessibility, then publish the settings document.
+2. Open **Masthead & branding** and upload the current school-year logo to **Site logo**.
+3. Add a short logo description for accessibility. To change the browser-tab icon, upload a square PNG (512 × 512 is recommended) to **Site favicon**.
+4. Publish the settings document. The favicon is served from Sanity, so no Vercel dashboard or redeploy is needed. Browsers may keep the previous icon cached briefly.
 
-The uploaded logo appears in the site masthead and page transition. If no logo is set, the site uses its built-in text masthead and seal. WebP is recommended; the editor shows a warning for other formats.
+The uploaded logo appears in the site masthead and page transition. If no logo is set, the site uses its built-in text masthead and seal. If no favicon is set, the built-in school seal is used as the browser icon.
 
 ## Add public newsroom contacts
 

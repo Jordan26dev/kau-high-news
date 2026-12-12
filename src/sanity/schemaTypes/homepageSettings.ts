@@ -7,7 +7,7 @@ export const homepageSettings = defineType({
   type: "document",
   groups: [
     { name: "sections", title: "Homepage sections", default: true },
-    { name: "branding", title: "Masthead & logo" },
+    { name: "branding", title: "Masthead & branding" },
     { name: "featured", title: "Featured story" },
     { name: "stories", title: "Story lists" },
     { name: "about", title: "About the paper" },
@@ -28,10 +28,18 @@ export const homepageSettings = defineType({
           name: "alt",
           title: "Logo description",
           type: "string",
-          initialValue: "Kau High News",
+          initialValue: "KHPES News",
           validation: (rule) => rule.required().max(120),
         }),
       ],
+    }),
+    defineField({
+      name: "siteFavicon",
+      title: "Site favicon",
+      type: "image",
+      options: { hotspot: false },
+      group: "branding",
+      description: "Optional square PNG icon (ideally 512 × 512). Leave empty to use the built-in school seal.",
     }),
     defineField({
       name: "showFeaturedStory",
@@ -169,7 +177,7 @@ export const homepageSettings = defineType({
       title: "More stories introduction",
       type: "string",
       group: "stories",
-      initialValue: "Recent stories from the Kau High community.",
+      initialValue: "Recent stories from KHPES.",
     }),
     defineField({
       name: "topStoriesCount",
@@ -240,7 +248,7 @@ export const homepageSettings = defineType({
       title: "Latest stories introduction",
       type: "string",
       group: "stories",
-      initialValue: "New reporting from across Kau High.",
+      initialValue: "New reporting from across KHPES.",
     }),
     defineField({
       name: "aboutLabel",
@@ -262,7 +270,7 @@ export const homepageSettings = defineType({
       type: "text",
       rows: 3,
       group: "about",
-      initialValue: "Kau High News brings together student reporting, school updates, and club highlights in one clear, modern publication.",
+      initialValue: "KHPES News brings together student reporting, school updates, and club highlights in one clear, modern publication.",
     }),
     defineField({
       name: "aboutSideLabel",
@@ -299,7 +307,7 @@ export const homepageSettings = defineType({
       type: "text",
       rows: 3,
       group: "about",
-      initialValue: "Kau High News is built to share student stories, school updates, and events in a clear and welcoming format for readers of all ages.",
+      initialValue: "KHPES News is built to share student stories, school updates, and events in a clear and welcoming format for readers of all ages.",
     }),
     defineField({
       name: "crewLabel",
@@ -313,7 +321,7 @@ export const homepageSettings = defineType({
       title: "News crew heading",
       type: "string",
       group: "crew",
-      initialValue: "The voices behind Kau High News",
+      initialValue: "The voices behind KHPES News",
     }),
     defineField({
       name: "crewDescription",
@@ -358,7 +366,7 @@ export const homepageSettings = defineType({
       type: "text",
       rows: 2,
       group: "contact",
-      initialValue: "Send a news tip, ask a question, or reach the Kau High News team.",
+      initialValue: "Send a news tip, ask a question, or reach the KHPES News team.",
       validation: (rule) => rule.max(300),
     }),
     defineField({
