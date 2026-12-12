@@ -87,7 +87,7 @@ export default function PageTransition({ logo, logoAlt }: { logo?: string; logoA
           width={220}
           height={220}
           className={`page-transition-seal ${logo ? "object-contain" : ""}`}
-          unoptimized={Boolean(logo)}
+          unoptimized={!logo}
           priority
         />
         <p className="page-transition-wordmark">NEWS</p>

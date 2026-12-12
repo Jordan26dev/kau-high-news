@@ -11,6 +11,7 @@ import {
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
 const publishedContentRevalidateSeconds = 10;
+const removedArticleSlug = "katy-is-watching-video";
 
 const client = projectId
   ? createClient({
@@ -32,11 +33,16 @@ const articleFields = `
   "authorProfileId": authorProfile._ref,
   "authorProfileSlug": authorProfile->slug.current,
   "date": publishedAt,
+  "publishedAtISO": publishedAt,
   "updatedDate": _updatedAt,
   readingTime,
   "image": heroImage.asset->url,
   "imageAlt": heroImage.alt,
   "imageCaption": heroImage.caption,
+  "seoTitle": seoTitle,
+  "seoDescription": seoDescription,
+  "socialImage": socialImage.asset->url,
+  "socialImageAlt": socialImage.alt,
   tags,
   content,
   "storyBlocks": storyBlocks[]{
@@ -49,13 +55,13 @@ const articleFields = `
 `;
 
 const publishedArticlesQuery = defineQuery(`
-  *[_type == "article" && defined(slug.current)] | order(publishedAt desc, _createdAt desc) {
+  *[_type == "article" && defined(slug.current) && slug.current != "${removedArticleSlug}"] | order(publishedAt desc, _createdAt desc) {
     ${articleFields}
   }
 `);
 
 const publishedArticleBySlugQuery = defineQuery(`
-  *[_type == "article" && slug.current == $slug][0] {
+  *[_type == "article" && slug.current == $slug && slug.current != "${removedArticleSlug}"][0] {
     ${articleFields}
   }
 `);
@@ -294,11 +300,16 @@ function toArticle(value: Record<string, unknown>): Article {
     summary: typeof value.summary === "string" ? value.summary : "",
     author: typeof value.author === "string" ? value.author : "Kau High News",
     date,
+    publishedAtISO: typeof value.publishedAtISO === "string" ? value.publishedAtISO : undefined,
     updatedDate: typeof value.updatedDate === "string" ? value.updatedDate : undefined,
     readingTime: typeof value.readingTime === "string" ? value.readingTime : calculatedReadingTime,
     image: typeof value.image === "string" ? value.image : "",
     imageAlt: typeof value.imageAlt === "string" ? value.imageAlt : undefined,
     imageCaption: typeof value.imageCaption === "string" ? value.imageCaption : undefined,
+    seoTitle: typeof value.seoTitle === "string" ? value.seoTitle : undefined,
+    seoDescription: typeof value.seoDescription === "string" ? value.seoDescription : undefined,
+    socialImage: typeof value.socialImage === "string" ? value.socialImage : undefined,
+    socialImageAlt: typeof value.socialImageAlt === "string" ? value.socialImageAlt : undefined,
     tags: Array.isArray(value.tags)
       ? value.tags.filter((tag): tag is string => typeof tag === "string")
       : [],

@@ -34,7 +34,7 @@ const components: PortableTextComponents = {
       return (
         <figure className="max-w-4xl py-3">
           <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100">
-            <Image src={image.assetUrl} alt={image.alt || ""} fill sizes="(max-width: 768px) 100vw, 768px" className="object-cover" unoptimized />
+            <Image src={image.assetUrl} alt={image.alt || ""} fill sizes="(max-width: 768px) 100vw, 768px" className="object-cover" />
           </div>
           {image.caption || image.credit ? (
             <figcaption className="mt-2 text-sm text-slate-500">

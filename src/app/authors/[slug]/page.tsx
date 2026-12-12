@@ -48,7 +48,7 @@ export default async function AuthorPage({ params }: AuthorPageProps) {
       <div className="grid gap-6 border-y-2 border-[#5b1212] bg-white p-8 sm:grid-cols-[12rem_1fr] sm:items-center">
         {profile?.photo ? (
           <div className="relative aspect-square overflow-hidden bg-slate-100">
-            <Image src={profile.photo} alt={profile.photoAlt ?? ""} fill sizes="12rem" className="object-cover" unoptimized />
+            <Image src={profile.photo} alt={profile.photoAlt ?? ""} fill sizes="12rem" className="object-cover" />
           </div>
         ) : null}
         <div>

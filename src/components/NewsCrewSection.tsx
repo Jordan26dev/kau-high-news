@@ -36,7 +36,6 @@ export default function NewsCrewSection({ profiles, settings }: NewsCrewSectionP
                     fill
                     sizes="(min-width: 1024px) 40vw, 100vw"
                     className="object-cover"
-                    unoptimized
                   />
                 </div>
                 {settings.crewPhotoCaption ? (
@@ -60,7 +59,6 @@ export default function NewsCrewSection({ profiles, settings }: NewsCrewSectionP
                         fill
                         sizes="(min-width: 640px) 25vw, 100vw"
                         className="object-cover"
-                        unoptimized
                       />
                     </div>
                   ) : null}

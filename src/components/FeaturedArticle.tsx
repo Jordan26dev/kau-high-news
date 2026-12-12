@@ -66,7 +66,6 @@ export default function FeaturedArticle({
                 fill
                 sizes="(min-width: 1024px) 40vw, 100vw"
                 className="object-cover"
-                unoptimized
               />
             ) : (
               <div className="flex h-full min-h-[250px] items-center justify-center px-6 text-center font-serif text-2xl font-bold text-[#7f1919]">

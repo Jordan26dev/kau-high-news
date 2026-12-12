@@ -1,14 +1,61 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 
 import ArticleBody from "@/components/ArticleBody";
 import ArticleMeta from "@/components/ArticleMeta";
-import NewsCard from "@/components/NewsCard";
-import { listPublishedArticles } from "@/lib/articleRepository";
+import { getPublishedArticle, listPublishedArticles } from "@/lib/articleRepository";
+import { sanitySocialImageUrl } from "@/lib/sanityImage";
 import type { Article } from "@/types/article";
 
 interface ArticlePageProps {
   params: Promise<{ slug: string }>;
+}
+
+const siteOrigin = process.env.NEXT_PUBLIC_SITE_URL
+  || (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "https://kau-high-news.vercel.app");
+
+export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
+  const { slug } = await params;
+  try {
+    const article = await getPublishedArticle(slug);
+    if (!article) return { title: "Story not found | Kau High News" };
+
+    const title = article.seoTitle || article.title;
+    const description = (article.seoDescription || article.summary).slice(0, 200);
+    const socialImage = article.socialImage || article.image;
+    const socialImageAlt = article.socialImage
+      ? article.socialImageAlt || article.title
+      : article.imageAlt || article.title;
+    const image = socialImage ? sanitySocialImageUrl(socialImage, socialImageAlt) : undefined;
+    const url = new URL(`/news/${article.slug}`, siteOrigin);
+
+    return {
+      title,
+      description,
+      alternates: { canonical: url },
+      openGraph: {
+        type: "article",
+        siteName: "Kau High News",
+        title,
+        description,
+        url,
+        publishedTime: article.publishedAtISO,
+        images: image ? [image] : undefined,
+      },
+      twitter: {
+        card: image ? "summary_large_image" : "summary",
+        title,
+        description,
+        images: image ? [image.url] : undefined,
+      },
+    };
+  } catch (error) {
+    console.error("Unable to load social metadata for story.", error);
+    return { title: "Kau High News" };
+  }
 }
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
@@ -45,16 +92,21 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const previousArticle = publishedArticles[articleIndex + 1] ?? null;
   const nextArticle = publishedArticles[articleIndex - 1] ?? null;
   const relatedArticles = publishedArticles
-    .filter((item) => item.slug !== article.slug && item.category === article.category)
+    .filter((item) =>
+      item.slug !== article.slug &&
+      item.slug !== previousArticle?.slug &&
+      item.slug !== nextArticle?.slug &&
+      item.category === article.category
+    )
     .slice(0, 3);
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
-      <article className="overflow-hidden border-y-2 border-[#5b1212] bg-white">
+    <main className="mx-auto grid max-w-7xl gap-8 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+      <article className="min-w-0 overflow-hidden border-y-2 border-[#5b1212] bg-white">
         {article.image ? (
           <figure>
             <div className="relative h-64 w-full bg-slate-100 sm:h-[28rem]">
-              <Image src={article.image} alt={article.imageAlt || article.title} fill sizes="100vw" className="object-cover" unoptimized />
+              <Image src={article.image} alt={article.imageAlt || article.title} fill sizes="100vw" className="object-cover" />
             </div>
             {article.imageCaption ? <figcaption className="px-6 pt-3 text-sm text-slate-500 sm:px-10">{article.imageCaption}</figcaption> : null}
           </figure>
@@ -96,32 +148,42 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         </div>
       </article>
 
-      {previousArticle || nextArticle ? (
-        <nav aria-label="More stories" className="mt-8 grid gap-4 sm:grid-cols-2">
-          {previousArticle ? (
-            <Link href={`/news/${previousArticle.slug}`} className="border-t-2 border-[#5b1212] bg-white p-5 hover:bg-[#fffdf7]">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Older story</p>
-              <h2 className="mt-2 font-serif text-xl font-bold text-[#3b0a0a]">{previousArticle.title}</h2>
-            </Link>
-          ) : <div />}
-          {nextArticle ? (
-            <Link href={`/news/${nextArticle.slug}`} className="border-t-2 border-[#5b1212] bg-white p-5 text-right hover:bg-[#fffdf7]">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Newer story</p>
-              <h2 className="mt-2 font-serif text-xl font-bold text-[#3b0a0a]">{nextArticle.title}</h2>
-            </Link>
+      {previousArticle || nextArticle || relatedArticles.length > 0 ? (
+        <aside aria-label="More stories" className="self-start lg:sticky lg:top-6">
+          {previousArticle || nextArticle ? (
+            <nav aria-label="Browse older and newer stories" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+              {previousArticle ? (
+                <Link href={`/news/${previousArticle.slug}`} className="block border-t-2 border-[#5b1212] bg-white p-5 hover:bg-[#fffdf7]">
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Older story</p>
+                  <h2 className="mt-2 font-serif text-lg font-bold leading-snug text-[#3b0a0a]">{previousArticle.title}</h2>
+                </Link>
+              ) : null}
+              {nextArticle ? (
+                <Link href={`/news/${nextArticle.slug}`} className="block border-t-2 border-[#5b1212] bg-white p-5 hover:bg-[#fffdf7]">
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Newer story</p>
+                  <h2 className="mt-2 font-serif text-lg font-bold leading-snug text-[#3b0a0a]">{nextArticle.title}</h2>
+                </Link>
+              ) : null}
+            </nav>
           ) : null}
-        </nav>
-      ) : null}
 
-      {relatedArticles.length > 0 ? (
-        <section className="mt-10">
-          <h2 className="border-b-2 border-[#5b1212] pb-3 font-serif text-2xl font-bold text-[#3b0a0a]">More in {article.category}</h2>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {relatedArticles.map((relatedArticle) => (
-              <NewsCard key={relatedArticle.slug} category={relatedArticle.category} title={relatedArticle.title} summary={relatedArticle.summary} slug={relatedArticle.slug} />
-            ))}
-          </div>
-        </section>
+          {relatedArticles.length > 0 ? (
+            <section className="mt-6 border-t-2 border-[#5b1212] bg-white p-5">
+              <h2 className="font-serif text-xl font-bold text-[#3b0a0a]">More like this</h2>
+              <ul className="mt-3 divide-y divide-[#e7ded1]">
+                {relatedArticles.map((relatedArticle) => (
+                  <li key={relatedArticle.slug} className="py-3 first:pt-0 last:pb-0">
+                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#7f1919]">{relatedArticle.category}</p>
+                    <Link href={`/news/${relatedArticle.slug}`} className="mt-1 inline-block font-serif font-bold leading-snug text-[#3b0a0a] hover:underline">
+                      {relatedArticle.title}
+                    </Link>
+                    <p className="mt-1 text-sm leading-5 text-slate-600">{relatedArticle.summary}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+        </aside>
       ) : null}
     </main>
   );

@@ -21,6 +21,18 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Kau High News",
   description: "A modern student newspaper for Kau High School.",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL
+      || (process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : "https://kau-high-news.vercel.app"),
+  ),
+  openGraph: {
+    type: "website",
+    siteName: "Kau High News",
+    title: "Kau High News",
+    description: "Student journalism for the Kau High School community.",
+  },
 };
 
 export default async function RootLayout({

@@ -33,7 +33,6 @@ export default function Navbar({ logo, logoAlt }: { logo?: string; logoAlt?: str
               width={800}
               height={200}
               className="mx-auto max-h-36 w-auto max-w-full object-contain py-2"
-              unoptimized
               priority
             />
           ) : (

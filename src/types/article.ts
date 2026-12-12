@@ -11,6 +11,7 @@ export type Article = {
   summary: string;
   author: string;
   date: string;
+  publishedAtISO?: string;
   updatedDate?: string;
   readingTime: string;
   image: string;
@@ -21,4 +22,6 @@ export type Article = {
   storyBlocks?: PortableTextBlock[];
   seoTitle?: string;
   seoDescription?: string;
+  socialImage?: string;
+  socialImageAlt?: string;
 };

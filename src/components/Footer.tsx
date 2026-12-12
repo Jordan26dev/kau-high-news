@@ -15,7 +15,7 @@ export default function Footer() {
           <p className="mt-1">Student journalism for the school community.</p>
         </div>
         <div className="flex flex-wrap items-center gap-4">
-          <Link href="#latest-stories" className="font-semibold text-slate-900 hover:text-blue-700">
+          <Link href="/#latest-stories" className="font-semibold text-slate-900 hover:text-blue-700">
             Latest stories
           </Link>
           <div className="flex flex-col gap-1 border-l-2 border-[#d9c7ae] pl-4">
